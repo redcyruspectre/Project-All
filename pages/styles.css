@@ -1,0 +1,12 @@
+.test {
+    color:aqua;
+    background-color: black;
+    
+}
+button{
+    height: 30px ;
+    width: 60px;
+    padding: 10px;
+    border: 2px solid red;
+    margin: 10px;
+}
