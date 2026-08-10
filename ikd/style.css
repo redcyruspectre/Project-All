@@ -1,0 +1,20 @@
+body {
+    background-color: rgba(152, 149, 204, 0.795) ;
+    border: 5px solid black;
+    width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: right ;
+    
+} h1{
+    background-color: rgb(80, 91, 142) ;
+
+    display: flex;
+    justify-content: center;
+  
+}ul{
+    background-color: transparent;
+}button{
+    border: 1px;
+   
+}

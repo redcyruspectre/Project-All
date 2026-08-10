@@ -1,0 +1,196 @@
+/* ==========================================
+   RESPONSIVE.CSS
+   Tablet & Mobile
+========================================== */
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1200px) {
+
+    .sidebar {
+        width: 225px;
+    }
+
+    .main-content {
+        padding: 28px;
+    }
+
+    .analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .week {
+        grid-template-columns: repeat(7, 175px);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 820px) {
+
+    .container {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 18px;
+        font-size: 20px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar li {
+        min-width: max-content;
+        margin: 0;
+        padding: 11px 14px;
+    }
+
+    .main-content {
+        padding: 23px 16px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .top-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .week {
+        grid-template-columns: repeat(7, 255px);
+    }
+
+    .day-card {
+        min-width: 255px;
+    }
+
+    .goal-input {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-input button {
+        width: 100%;
+    }
+}
+
+/* =========================
+SMALL MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .sidebar {
+        padding: 14px 12px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 12px;
+        font-size: 19px;
+    }
+
+    .sidebar ul {
+        gap: 6px;
+        padding-bottom: 3px;
+
+        /* Keep navigation horizontally scrollable */
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar li {
+        padding: 10px 13px;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .main-content {
+        padding: 16px 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+        line-height: 1.25;
+        margin-bottom: 8px;
+    }
+
+    header p {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .card,
+    .chart-card,
+    .habit-manager,
+    .goals-section {
+        padding: 16px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        min-height: 95px;
+    }
+
+    .progress-circle {
+        width: 145px;
+        height: 145px;
+    }
+
+    .progress-circle span {
+        width: 112px;
+        height: 112px;
+    }
+
+    .week {
+        grid-template-columns: repeat(7, 230px);
+    }
+
+    .day-card {
+        min-width: 230px;
+    }
+
+    .habit-manager input {
+        width: 100%;
+    }
+
+    .habit-manager button {
+        width: 100%;
+        margin: 8px 0 0;
+    }
+
+    #toastContainer {
+        top: 12px;
+        right: 12px;
+    }
+}

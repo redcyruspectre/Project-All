@@ -1,0 +1,284 @@
+/* ==========================================
+   CALENDAR.CSS
+   Weekly Calendar & Tasks
+========================================== */
+
+/* =========================
+   WEEKLY LAYOUT
+========================= */
+
+.week{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(155px,1fr));
+    gap:15px;
+
+    margin-top:34px;
+
+    overflow-x:auto;
+
+    padding:5px 3px 15px;
+
+    scrollbar-width:thin;
+}
+
+/* =========================
+   DAY CARD
+========================= */
+
+.day-card{
+    min-width:155px;
+    min-height:345px;
+
+    padding:19px 15px;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.day-card:hover{
+    transform:translateY(-5px);
+
+    border-color:rgba(79,70,229,.25);
+
+    box-shadow:var(--shadow-md);
+}
+
+.day-card h3{
+    margin-bottom:14px;
+
+    font-size:16px;
+    font-weight:800;
+}
+
+.day-card hr{
+    border:none;
+    border-top:1px solid var(--border);
+
+    margin:13px 0;
+}
+
+/* =========================
+   PROGRESS RING
+========================= */
+
+.progress-ring{
+
+    width:96px;
+    height:96px;
+
+    margin:0 auto 17px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            var(--primary) 0%,
+            #e8edf5 0%
+        );
+
+    isolation:isolate;
+}
+
+.progress-ring::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:74px;
+    height:74px;
+
+    border-radius:50%;
+
+    background:var(--surface);
+
+    z-index:-1;
+}
+
+.progress-ring span,
+.progress-ring strong{
+
+    position:relative;
+
+    z-index:2;
+
+    color:var(--text);
+
+    font-size:22px;
+    font-weight:850;
+}
+
+/* =========================
+   TASK INPUT
+========================= */
+
+.task-input{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    margin-top:10px;
+}
+
+.task-input input{
+
+    width:100%;
+
+    padding:9px 10px;
+
+    border-radius:9px;
+
+    font-size:12px;
+}
+
+.task-input button{
+
+    width:34px;
+    height:36px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    padding:0;
+
+    border-radius:9px;
+
+    font-size:17px;
+}
+
+/* =========================
+   HABIT LIST
+========================= */
+
+.habit-list{
+
+    margin-top:14px;
+
+    text-align:left;
+}
+
+.habit-item,
+.task-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin:8px 0;
+
+    padding:8px;
+
+    border-radius:9px;
+
+    background:var(--surface-soft);
+
+    font-size:13px;
+
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.habit-item:hover,
+.task-item:hover{
+
+    background:var(--primary-soft);
+}
+
+/* =========================
+   TASK TEXT
+========================= */
+
+.task-text{
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+}
+
+/* =========================
+   TASK ACTIONS
+========================= */
+
+.task-actions{
+
+    margin-left:auto;
+
+    display:flex;
+
+    gap:3px;
+}
+
+.task-actions button,
+.task-item button,
+.deleteBtn{
+
+    width:28px;
+    height:28px;
+
+    display:grid;
+    place-items:center;
+
+    padding:0;
+
+    border-radius:7px;
+
+    background:transparent;
+
+    color:var(--danger);
+
+    box-shadow:none;
+}
+
+.task-actions button:hover,
+.task-item button:hover,
+.deleteBtn:hover{
+
+    background:rgba(239,68,68,.1);
+
+    transform:none;
+
+    box-shadow:none;
+}
+
+/* =========================
+   DAY STATS
+========================= */
+
+.day-stats{
+
+    margin-top:15px;
+
+    color:var(--text-muted);
+
+    font-size:13px;
+    font-weight:700;
+
+    line-height:1.65;
+}

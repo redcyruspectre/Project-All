@@ -1,0 +1,17 @@
+const habits = [
+    "Exercise",
+    "Reading",
+    "Meditation",
+    "Coding",
+    "Sleep"
+];
+
+const tasks = {
+    monday: [],
+    tuesday: [],
+    wednesday: [],
+    thursday: [],
+    friday: [],
+    saturday: [],
+    sunday: []
+};

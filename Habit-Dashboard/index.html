@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>King's Mindset Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer"></div>
+
+    <!-- ================= SIDEBAR ================= -->
+
+   <aside class="sidebar">
+
+    <h2>👑 King's Mindset</h2>
+
+    <ul>
+
+        <li class="active" data-section="dashboard">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </li>
+
+        <li data-section="weekly">
+            <i class="fa-solid fa-calendar"></i>
+            Weekly
+        </li>
+
+        <li data-section="habits">
+            <i class="fa-solid fa-list-check"></i>
+            Habits
+        </li>
+
+        <li data-section="streak">
+            <i class="fa-solid fa-fire"></i>
+            Streak
+        </li>
+
+        <li data-section="achievements">
+            <i class="fa-solid fa-trophy"></i>
+            Achievements
+        </li>
+
+       <li id="openSettings" data-section="settings">
+    <i class="fa-solid fa-gear"></i>
+    Settings
+</li>
+
+    </ul>
+
+</aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header>
+
+            <h1>
+                POV: I turned self improvement into a fun game.
+            </h1>
+
+            <p>
+                Build habits. Level up. Become unstoppable.
+            </p>
+
+            <button id="themeToggle">
+                🌙 Dark Mode
+            </button>
+
+        </header>
+
+
+        <!-- ================= TOP CARDS ================= -->
+
+        <section class="top-cards">
+
+            <div class="card">
+
+                <h3>Weekly Focus</h3>
+
+                <p>
+                    Become 1% Better Everyday
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Reward</h3>
+
+                <p>
+                    Movie Night 🍿
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Affirmation</h3>
+
+                <p>
+                    I keep promises to myself.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section class="analytics">
+
+            <div class="chart-card">
+
+                <h2>Overall Progress</h2>
+
+                <div
+                    class="progress-circle"
+                    id="overall-progress"
+                >
+                    0%
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <h2 id="activeHabits">
+                        0
+                    </h2>
+
+                    <p>
+                        Active Habits
+                    </p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2 id="dayStreak">
+                        0
+                    </h2>
+
+                    <p>
+                        Day Streak
+                    </p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2 id="bestDay">
+                        0%
+                    </h2>
+
+                    <p>
+                        Best Day
+                    </p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2 id="userLevel">
+                        1
+                    </h2>
+
+                    <p>
+                        Level
+                    </p>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <h2 id="userXP">
+                        0 / 100
+                    </h2>
+
+                    <p>
+                        XP
+                    </p>
+
+                </div>
+
+
+                <div class="xp-container">
+
+                    <div class="xp-bar">
+
+                        <div id="xpFill"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WEEKLY CHART ================= -->
+
+        <section class="weekly-chart">
+
+            <div class="chart-card">
+
+                <h2>
+                    📈 Weekly Progress
+                </h2>
+
+                <canvas id="weeklyChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GOALS ================= -->
+
+        <section class="goals-section">
+
+            <div class="chart-card">
+
+                <h2>
+                    🎯 Goals
+                </h2>
+
+                <div id="goalList"></div>
+
+
+                <div class="goal-input">
+
+                    <input
+                        type="text"
+                        id="goalName"
+                        placeholder="Goal name..."
+                    >
+
+                    <input
+                        type="number"
+                        id="goalTarget"
+                        placeholder="Target"
+                        min="1"
+                    >
+
+                    <button onclick="addGoal()">
+                        Add Goal
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACHIEVEMENTS ================= -->
+
+        <section class="achievements-section">
+
+            <div class="chart-card">
+
+                <h2>
+                    🏆 Achievements
+                </h2>
+
+                <div id="achievementList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search habits or tasks..."
+                onkeyup="searchDashboard()"
+            >
+
+        </div>
+
+
+        <!-- ================= WEEK ================= -->
+
+        <section class="week">
+
+
+            <!-- MONDAY -->
+
+            <div class="day-card">
+
+                <h3>Monday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="monday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="monday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="monday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="monday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('monday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="monday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="monday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- TUESDAY -->
+
+            <div class="day-card">
+
+                <h3>Tuesday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="tuesday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="tuesday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="tuesday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="tuesday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('tuesday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="tuesday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="tuesday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEDNESDAY -->
+
+            <div class="day-card">
+
+                <h3>Wednesday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="wednesday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="wednesday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="wednesday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="wednesday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('wednesday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="wednesday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="wednesday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- THURSDAY -->
+
+            <div class="day-card">
+
+                <h3>Thursday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="thursday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="thursday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="thursday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="thursday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('thursday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="thursday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="thursday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- FRIDAY -->
+
+            <div class="day-card">
+
+                <h3>Friday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="friday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="friday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="friday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="friday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('friday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="friday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="friday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- SATURDAY -->
+
+            <div class="day-card">
+
+                <h3>Saturday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="saturday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="saturday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="saturday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="saturday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('saturday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="saturday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="saturday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUNDAY -->
+
+            <div class="day-card">
+
+                <h3>Sunday</h3>
+
+                <div
+                    class="progress-ring"
+                    id="sunday-progress"
+                >
+                    0%
+                </div>
+
+                <div
+                    class="habit-list"
+                    id="sunday"
+                ></div>
+
+                <hr>
+
+                <h4>Tasks</h4>
+
+                <div
+                    class="task-list"
+                    id="sunday-tasks"
+                ></div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="sunday-task-input"
+                        placeholder="New task..."
+                    >
+
+                    <button onclick="addTask('sunday')">
+                        +
+                    </button>
+
+                </div>
+
+                <div class="day-stats">
+
+                    Completed:
+                    <b id="sunday-completed">
+                        0
+                    </b>
+
+                    <br>
+
+                    Left:
+                    <b id="sunday-left">
+                        0
+                    </b>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= HABIT MANAGER ================= -->
+
+        <section class="habit-manager">
+
+            <h2>
+                Manage Habits
+            </h2>
+
+            <input
+                type="text"
+                id="habitInput"
+                placeholder="New Habit"
+            >
+
+            <button id="addHabit">
+                Add Habit
+            </button>
+
+            <div id="habitManagerList"></div>
+
+        </section>
+
+<!-- ================= PROGRESS CALENDAR ================= -->
+
+<section class="calendar-section">
+
+    <h2>
+        📅 Progress Calendar
+    </h2>
+
+    <p>
+        Track your habit progress throughout the month.
+    </p>
+
+    <div id="calendar"></div>
+
+</section>
+
+        <!-- ================= SETTINGS MODAL ================= -->
+
+        <div
+            id="habitModal"
+            class="modal"
+        >
+
+            <div class="modal-content">
+
+                <span
+                    id="closeModal"
+                    class="close"
+                >
+                    &times;
+                </span>
+
+                <h2>
+                    Settings
+                </h2>
+
+
+                <div class="backup-buttons">
+
+                    <button onclick="exportData()">
+                        📤 Export Data
+                    </button>
+
+
+                    <button
+                        onclick="
+                            document
+                            .getElementById('importFile')
+                            .click()
+                        "
+                    >
+                        📥 Import Data
+                    </button>
+
+
+                    <button id="notifyBtn">
+                        🔔 Enable Notifications
+                    </button>
+
+
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json"
+                        onchange="importData(event)"
+                        hidden
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<!-- ================= LIBRARIES ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar/index.global.min.js"></script>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js"></script>
+
+<script src="js/xp.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/achievements.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/sidebar.js"></script>
+</body>
+
+</html>
+
+</html>

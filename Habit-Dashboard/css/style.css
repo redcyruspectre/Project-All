@@ -1,0 +1,36 @@
+/* ==========================================
+   HABIT DASHBOARD
+   Main Stylesheet
+   ========================================== */
+
+@import url("dashboard.css");
+@import url("cards.css");
+@import url("calendar.css");
+@import url("modal.css");
+@import url("darkmode.css");
+@import url("responsive.css");
+
+/* ==========================================
+   Custom Fixes
+========================================== */
+
+#overall-progress {
+    color: #000000;
+    font-size: 18px;
+    font-weight: bold;
+}
+/* Stacks content into 1 column on screens smaller than 768px (phones) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  .habit-card, .task-card {
+    width: 100%; /* Makes cards take full phone width */
+  }
+
+  button {
+    min-height: 44px; /* Larger tap target for fingers */
+  }
+}

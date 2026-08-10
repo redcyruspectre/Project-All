@@ -1,0 +1,99 @@
+/* ==========================================
+   DARKMODE.CSS
+   Dark Theme
+========================================== */
+
+body.dark {
+    --bg: #0b1120;
+    --surface: #151e2d;
+    --surface-soft: #1b2637;
+
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+
+    --border: rgba(148, 163, 184, 0.14);
+
+    --sidebar: #080d18;
+    --sidebar-soft: #111827;
+
+    --primary-soft: rgba(79, 70, 229, 0.16);
+
+    --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.18);
+    --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+/* Sidebar */
+
+body.dark .sidebar {
+    background: linear-gradient(
+        180deg,
+        #080d18,
+        #0e1726
+    );
+}
+
+/* Inputs */
+
+body.dark input {
+    background: #202b3d;
+    color: var(--text);
+
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+/* Cards */
+
+body.dark .card,
+body.dark .chart-card,
+body.dark .stat,
+body.dark .day-card,
+body.dark .habit-manager,
+body.dark .goals-section,
+body.dark .modal-content,
+body.dark .goal-item,
+body.dark .manager-item,
+body.dark .achievement,
+body.dark .toast {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+/* Progress Circle */
+
+body.dark .progress-circle {
+    background:
+        conic-gradient(
+            var(--primary) 0%,
+            #334155 0%
+        );
+}
+
+body.dark .progress-circle span,
+body.dark .progress-ring::before {
+    background: var(--surface);
+}
+
+/* Progress Bars */
+
+body.dark .goal-bar,
+body.dark .xp-bar {
+    background: #334155;
+}
+
+/* Achievement */
+
+body.dark .achievement.unlocked {
+    background: rgba(16, 185, 129, 0.12);
+}
+
+/* Task Items */
+
+body.dark .habit-item,
+body.dark .task-item {
+    background: var(--surface-soft);
+}
+
+body.dark .habit-item:hover,
+body.dark .task-item:hover {
+    background: var(--primary-soft);
+}

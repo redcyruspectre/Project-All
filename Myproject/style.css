@@ -1,0 +1,111 @@
+/* Clean resets */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fcf8f5;
+}
+
+/* Navbar container alignment */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background-color: transparent;
+    position: absolute;
+    width: calc(100% - 120px);
+    z-index: 10;
+}
+
+.logo {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-links span {
+    color: #ffffff;
+    margin-right: 25px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.shop-now-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 8px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Hero Content Area with Background Image */
+.hero-section {
+    /* 🌟 FIXED: Points exactly to your renamed file bakery-bg.png */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('bakery-bg.png');
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh; /* Takes up full screen height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+}
+
+.hero-title {
+    font-size: 56px;
+    margin: 0 0 15px 0;
+    font-weight: bold;
+}
+
+/* Signature Red Highlight */
+.red-text {
+    color: #cc2929; 
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 0 40px 0;
+    line-height: 1.5;
+}
+
+/* Large black order button */
+.order-btn {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 14px 40px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.order-btn:hover {
+    background-color: #222222;
+}.hero-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('bakery-bg.png');
+    
+    /* 🌟 CHOOSE HOW TO CROP IT AUTOMATICALLY: */
+    background-size: cover;        /* Scales the image to fill the screen nicely without stretching */
+    background-position: center;   /* Keeps the middle of the photo in view (Crops the edges) */
+    
+    /* 💡 Bonus Trick: If you want to crop and show more of the TOP or BOTTOM:
+       Change 'center' to 'top' if you want to show the top of the photo.
+       Change 'center' to 'bottom' if you want to show the bottom of the photo. */
+
+    height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+}
