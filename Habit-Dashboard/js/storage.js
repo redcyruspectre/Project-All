@@ -199,35 +199,49 @@ function saveGoals() {
     );
 
 }
+
+
 // ==========================================
-// Weekly Reset
+// WEEKLY RESET
 // ==========================================
 
 function checkWeeklyReset() {
 
-    const today = new Date();
+    const today =
+        new Date();
+
 
     // Find Monday of this week
-    const monday = new Date(today);
+    const monday =
+        new Date(today);
 
-    const day = monday.getDay();
+
+    const day =
+        monday.getDay();
+
 
     const diff =
         day === 0
             ? -6
             : 1 - day;
 
+
     monday.setDate(
         monday.getDate() + diff
     );
 
+
     const weekKey =
-        monday.toISOString().split("T")[0];
+        monday
+        .toISOString()
+        .split("T")[0];
+
 
     const lastReset =
         localStorage.getItem(
             "lastResetWeek"
         );
+
 
     // First time running the system
     if (!lastReset) {
@@ -238,29 +252,37 @@ function checkWeeklyReset() {
         );
 
         return;
+
     }
+
 
     // New week detected
     if (lastReset !== weekKey) {
 
+
         // Clear weekly habit completion
-        days.forEach(day => {
+        days.forEach(
+            function (day) {
 
-            saveDayData(
-                day,
-                []
-            );
+                saveDayData(
+                    day,
+                    []
+                );
 
-        });
+            }
+        );
+
 
         // Allow habits to earn XP again
         if (
-            typeof resetWeeklyXP === "function"
+            typeof resetWeeklyXP ===
+            "function"
         ) {
 
             resetWeeklyXP();
 
         }
+
 
         localStorage.setItem(
             "lastResetWeek",
@@ -268,5 +290,227 @@ function checkWeeklyReset() {
         );
 
     }
+
+}
+
+
+// ==========================================
+// EXPORT ALL APP DATA
+// ==========================================
+
+function exportData() {
+
+    const backup = {};
+
+
+    // Save everything currently stored
+    // in localStorage
+    for (
+        let i = 0;
+        i < localStorage.length;
+        i++
+    ) {
+
+        const key =
+            localStorage.key(i);
+
+
+        backup[key] =
+            localStorage.getItem(key);
+
+    }
+
+
+    const data =
+        JSON.stringify(
+            backup,
+            null,
+            2
+        );
+
+
+    const blob =
+        new Blob(
+            [data],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+
+    link.download =
+        "kings-mindset-backup.json";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+
+    document.body.removeChild(
+        link
+    );
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    // Show confirmation
+    if (
+        typeof showToast ===
+        "function"
+    ) {
+
+        showToast(
+            "📤 Data Exported",
+            "Your King's Mindset data has been backed up."
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// IMPORT APP DATA
+// ==========================================
+
+function importData(event) {
+
+    const file =
+        event.target.files[0];
+
+
+    if (!file) {
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function () {
+
+            try {
+
+
+                const backup =
+                    JSON.parse(
+                        reader.result
+                    );
+
+
+                if (
+                    typeof backup !==
+                        "object" ||
+                    backup === null
+                ) {
+
+                    throw new Error(
+                        "Invalid backup file."
+                    );
+
+                }
+
+
+                // Restore every saved item
+                Object.keys(
+                    backup
+                ).forEach(
+                    function (key) {
+
+                        localStorage.setItem(
+                            key,
+                            backup[key]
+                        );
+
+                    }
+                );
+
+
+                if (
+                    typeof showToast ===
+                    "function"
+                ) {
+
+                    showToast(
+                        "📥 Data Imported",
+                        "Your data has been restored. Reloading..."
+                    );
+
+                }
+
+
+                // Reload after the message appears
+                setTimeout(
+                    function () {
+
+                        location.reload();
+
+                    },
+                    800
+                );
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Import failed:",
+                    error
+                );
+
+
+                if (
+                    typeof showToast ===
+                    "function"
+                ) {
+
+                    showToast(
+                        "❌ Import Failed",
+                        "The selected file is not a valid backup."
+                    );
+
+                } else {
+
+                    alert(
+                        "Import failed. Invalid backup file."
+                    );
+
+                }
+
+            }
+
+        };
+
+
+    reader.readAsText(
+        file
+    );
+
+
+    // Allow the same file to be imported again
+    event.target.value = "";
 
 }

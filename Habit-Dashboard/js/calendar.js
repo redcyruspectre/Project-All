@@ -11,8 +11,7 @@ let calendar = null;
 
 function getCalendarProgress(dateString) {
 
-    const data =
-        getDateData(dateString);
+    const data = getDateData(dateString);
 
     if (
         typeof habits === "undefined" ||
@@ -36,31 +35,22 @@ function getCalendarProgress(dateString) {
 function getProgressColor(percent) {
 
     if (percent === 0) {
-
         return "#e5e7eb";
-
     }
 
     if (percent < 25) {
-
         return "#fca5a5";
-
     }
 
     if (percent < 50) {
-
         return "#fcd34d";
-
     }
 
     if (percent < 75) {
-
         return "#86efac";
-
     }
 
     return "#22c55e";
-
 }
 
 
@@ -72,14 +62,10 @@ function getCalendarEvents() {
 
     const events = [];
 
-    const today =
-        new Date();
+    const today = new Date();
 
-    const year =
-        today.getFullYear();
-
-    const month =
-        today.getMonth();
+    const year = today.getFullYear();
+    const month = today.getMonth();
 
     const daysInMonth =
         new Date(
@@ -88,6 +74,8 @@ function getCalendarEvents() {
             0
         ).getDate();
 
+
+    // Loop through every day of this month
 
     for (
         let day = 1;
@@ -102,6 +90,9 @@ function getCalendarEvents() {
                 day
             );
 
+
+        // Create YYYY-MM-DD
+
         const dateString =
             date.getFullYear() +
             "-" +
@@ -114,28 +105,30 @@ function getCalendarEvents() {
             ).padStart(2, "0");
 
 
+        // Get progress
+
         const percent =
             getCalendarProgress(
                 dateString
             );
 
 
-        // Don't show empty future days
-        if (
-            date > today &&
-            percent === 0
-        ) {
+        // Don't show days with 0% progress
 
+        if (percent === 0) {
             continue;
-
         }
 
+
+        // Get progress color
 
         const color =
             getProgressColor(
                 percent
             );
 
+
+        // Add calendar event
 
         events.push({
 
@@ -152,7 +145,12 @@ function getCalendarEvents() {
                 color,
 
             textColor:
-                "#111827"
+                "#111827",
+
+            classNames:
+                [
+                    "habit-progress-event"
+                ]
 
         });
 
@@ -160,7 +158,6 @@ function getCalendarEvents() {
 
 
     return events;
-
 }
 
 
@@ -175,12 +172,13 @@ function initializeCalendar() {
             "calendar"
         );
 
+
     if (!calendarEl) {
-
         return;
-
     }
 
+
+    // Make sure FullCalendar loaded
 
     if (
         typeof FullCalendar ===
@@ -192,16 +190,17 @@ function initializeCalendar() {
         );
 
         return;
-
     }
 
+
+    // Destroy old calendar
 
     if (calendar) {
-
         calendar.destroy();
-
     }
 
+
+    // Create calendar
 
     calendar =
         new FullCalendar.Calendar(
@@ -209,6 +208,8 @@ function initializeCalendar() {
             calendarEl,
 
             {
+
+                // Month view
 
                 initialView:
                     "dayGridMonth",
@@ -218,9 +219,15 @@ function initializeCalendar() {
                     "auto",
 
 
+                // Load progress events
+
                 events:
                     getCalendarEvents(),
 
+
+                // ==================================
+                // Calendar Header
+                // ==================================
 
                 headerToolbar: {
 
@@ -231,10 +238,14 @@ function initializeCalendar() {
                         "title",
 
                     right:
-                        "dayGridMonth"
+                        ""
 
                 },
 
+
+                // ==================================
+                // Click Date
+                // ==================================
 
                 dateClick:
                     function(info) {
@@ -245,6 +256,10 @@ function initializeCalendar() {
 
                     },
 
+
+                // ==================================
+                // Click Progress
+                // ==================================
 
                 eventClick:
                     function(info) {
@@ -260,9 +275,11 @@ function initializeCalendar() {
         );
 
 
-    calendar.render();
+    // Render calendar
 
+    calendar.render();
 }
+
 
 // ==========================================
 // Show Selected Calendar Day
@@ -271,15 +288,23 @@ function initializeCalendar() {
 function showCalendarDay(dateString) {
 
     const data =
-        getDateData(dateString);
+        getDateData(
+            dateString
+        );
+
 
     const percent =
-        getCalendarProgress(dateString);
+        getCalendarProgress(
+            dateString
+        );
+
 
     const date =
         new Date(
-            dateString + "T00:00:00"
+            dateString +
+            "T00:00:00"
         );
+
 
     const formattedDate =
         date.toLocaleDateString(
@@ -291,6 +316,7 @@ function showCalendarDay(dateString) {
             }
         );
 
+
     let message =
         formattedDate +
         "\n\n" +
@@ -298,58 +324,83 @@ function showCalendarDay(dateString) {
         percent +
         "%\n\n";
 
-    if (habits.length === 0) {
+
+    // No habits
+
+    if (
+        typeof habits === "undefined" ||
+        habits.length === 0
+    ) {
 
         message +=
             "No habits created.";
 
-    } else {
+    }
 
-        habits.forEach(habit => {
 
-            if (data.includes(habit)) {
+    // Show habits
 
-                message +=
-                    "✅ " +
-                    habit +
-                    "\n";
+    else {
 
-            } else {
+        habits.forEach(
+            habit => {
 
-                message +=
-                    "⬜ " +
-                    habit +
-                    "\n";
+                if (
+                    data.includes(habit)
+                ) {
+
+                    message +=
+                        "✅ " +
+                        habit +
+                        "\n";
+
+                }
+
+                else {
+
+                    message +=
+                        "⬜ " +
+                        habit +
+                        "\n";
+
+                }
 
             }
-
-        });
+        );
 
     }
 
-    // Show the detailed information
-    alert(message);
 
+    // Show details
+
+    alert(message);
 }
+
+
 // ==========================================
 // Refresh Calendar
 // ==========================================
 
 function refreshCalendar() {
 
+    // Calendar doesn't exist yet
+
     if (!calendar) {
 
         initializeCalendar();
 
         return;
-
     }
 
 
+    // Remove old events
+
     calendar.removeAllEvents();
+
+
+    // Add updated events
 
     calendar.addEventSource(
         getCalendarEvents()
     );
-
 }

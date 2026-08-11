@@ -292,463 +292,476 @@
 
         <!-- ================= ACHIEVEMENTS ================= -->
 
-        <section class="achievements-section">
+       <section class="achievements">
 
-            <div class="chart-card">
+    <div class="chart-card">
 
-                <h2>
-                    🏆 Achievements
-                </h2>
+        <h2>🏆 Achievements</h2>
 
-                <div id="achievementList"></div>
+        <p>
+            Complete habits and reach milestones
+            to unlock achievements.
+        </p>
 
-            </div>
+        <div id="achievementsList"></div>
 
-        </section>
+    </div>
 
+</section>
 
         <!-- ================= SEARCH ================= -->
 
         <div class="search-box">
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="🔍 Search habits or tasks..."
-                onkeyup="searchDashboard()"
-            >
+          <input
+    type="text"
+    id="searchInput"
+    placeholder="🔍 Search habits or tasks..."
+    oninput="searchDashboard()"
+    onkeydown="handleSearchKey(event)"
+>
 
         </div>
 
 
-        <!-- ================= WEEK ================= -->
+      <!-- ================= WEEK ================= -->
 
-        <section class="week">
+<section class="week">
 
+    <!-- ================= MONDAY ================= -->
 
-            <!-- MONDAY -->
+    <div class="day-card">
 
-            <div class="day-card">
+        <h3>Monday</h3>
 
-                <h3>Monday</h3>
+        <div
+            class="progress-ring"
+            id="monday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="progress-ring"
-                    id="monday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="habit-list"
+            id="monday"
+        ></div>
 
-                <div
-                    class="habit-list"
-                    id="monday"
-                ></div>
+        <hr>
 
-                <hr>
+        <h4>Tasks</h4>
 
-                <h4>Tasks</h4>
+        <div
+            class="task-list"
+            id="monday-tasks"
+        ></div>
 
-                <div
-                    class="task-list"
-                    id="monday-tasks"
-                ></div>
+        <div class="task-input">
 
-                <div class="task-input">
+            <input
+                type="text"
+                id="monday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'monday')"
+            >
 
-                    <input
-                        type="text"
-                        id="monday-task-input"
-                        placeholder="New task..."
-                    >
+            <button onclick="addTask('monday')">
+                +
+            </button>
 
-                    <button onclick="addTask('monday')">
-                        +
-                    </button>
+        </div>
 
-                </div>
+        <button
+            class="add-all-task-btn"
+            onclick="addTaskToAllDays()"
+        >
+            📅 Add to all days
+        </button>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="monday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="monday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="monday-left">
-                        0
-                    </b>
+            Left:
+            <b id="monday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
 
-            <!-- TUESDAY -->
+    <!-- ================= TUESDAY ================= -->
 
-            <div class="day-card">
+    <div class="day-card">
 
-                <h3>Tuesday</h3>
+        <h3>Tuesday</h3>
 
-                <div
-                    class="progress-ring"
-                    id="tuesday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="progress-ring"
+            id="tuesday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="habit-list"
-                    id="tuesday"
-                ></div>
+        <div
+            class="habit-list"
+            id="tuesday"
+        ></div>
 
-                <hr>
+        <hr>
 
-                <h4>Tasks</h4>
+        <h4>Tasks</h4>
 
-                <div
-                    class="task-list"
-                    id="tuesday-tasks"
-                ></div>
+        <div
+            class="task-list"
+            id="tuesday-tasks"
+        ></div>
 
-                <div class="task-input">
+        <div class="task-input">
 
-                    <input
-                        type="text"
-                        id="tuesday-task-input"
-                        placeholder="New task..."
-                    >
+            <input
+                type="text"
+                id="tuesday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'tuesday')"
+            >
 
-                    <button onclick="addTask('tuesday')">
-                        +
-                    </button>
+            <button onclick="addTask('tuesday')">
+                +
+            </button>
 
-                </div>
+        </div>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="tuesday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="tuesday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="tuesday-left">
-                        0
-                    </b>
+            Left:
+            <b id="tuesday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
 
-            <!-- WEDNESDAY -->
+    <!-- ================= WEDNESDAY ================= -->
 
-            <div class="day-card">
+    <div class="day-card">
 
-                <h3>Wednesday</h3>
+        <h3>Wednesday</h3>
 
-                <div
-                    class="progress-ring"
-                    id="wednesday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="progress-ring"
+            id="wednesday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="habit-list"
-                    id="wednesday"
-                ></div>
+        <div
+            class="habit-list"
+            id="wednesday"
+        ></div>
 
-                <hr>
+        <hr>
 
-                <h4>Tasks</h4>
+        <h4>Tasks</h4>
 
-                <div
-                    class="task-list"
-                    id="wednesday-tasks"
-                ></div>
+        <div
+            class="task-list"
+            id="wednesday-tasks"
+        ></div>
 
-                <div class="task-input">
+        <div class="task-input">
 
-                    <input
-                        type="text"
-                        id="wednesday-task-input"
-                        placeholder="New task..."
-                    >
+            <input
+                type="text"
+                id="wednesday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'wednesday')"
+            >
 
-                    <button onclick="addTask('wednesday')">
-                        +
-                    </button>
+            <button onclick="addTask('wednesday')">
+                +
+            </button>
 
-                </div>
+        </div>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="wednesday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="wednesday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="wednesday-left">
-                        0
-                    </b>
+            Left:
+            <b id="wednesday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
 
-            <!-- THURSDAY -->
+    <!-- ================= THURSDAY ================= -->
 
-            <div class="day-card">
+    <div class="day-card">
 
-                <h3>Thursday</h3>
+        <h3>Thursday</h3>
 
-                <div
-                    class="progress-ring"
-                    id="thursday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="progress-ring"
+            id="thursday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="habit-list"
-                    id="thursday"
-                ></div>
+        <div
+            class="habit-list"
+            id="thursday"
+        ></div>
 
-                <hr>
+        <hr>
 
-                <h4>Tasks</h4>
+        <h4>Tasks</h4>
 
-                <div
-                    class="task-list"
-                    id="thursday-tasks"
-                ></div>
+        <div
+            class="task-list"
+            id="thursday-tasks"
+        ></div>
 
-                <div class="task-input">
+        <div class="task-input">
 
-                    <input
-                        type="text"
-                        id="thursday-task-input"
-                        placeholder="New task..."
-                    >
+            <input
+                type="text"
+                id="thursday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'thursday')"
+            >
 
-                    <button onclick="addTask('thursday')">
-                        +
-                    </button>
+            <button onclick="addTask('thursday')">
+                +
+            </button>
 
-                </div>
+        </div>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="thursday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="thursday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="thursday-left">
-                        0
-                    </b>
+            Left:
+            <b id="thursday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
 
-            <!-- FRIDAY -->
+    <!-- ================= FRIDAY ================= -->
 
-            <div class="day-card">
+    <div class="day-card">
 
-                <h3>Friday</h3>
+        <h3>Friday</h3>
 
-                <div
-                    class="progress-ring"
-                    id="friday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="progress-ring"
+            id="friday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="habit-list"
-                    id="friday"
-                ></div>
+        <div
+            class="habit-list"
+            id="friday"
+        ></div>
 
-                <hr>
+        <hr>
 
-                <h4>Tasks</h4>
+        <h4>Tasks</h4>
 
-                <div
-                    class="task-list"
-                    id="friday-tasks"
-                ></div>
+        <div
+            class="task-list"
+            id="friday-tasks"
+        ></div>
 
-                <div class="task-input">
+        <div class="task-input">
 
-                    <input
-                        type="text"
-                        id="friday-task-input"
-                        placeholder="New task..."
-                    >
+            <input
+                type="text"
+                id="friday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'friday')"
+            >
 
-                    <button onclick="addTask('friday')">
-                        +
-                    </button>
+            <button onclick="addTask('friday')">
+                +
+            </button>
 
-                </div>
+        </div>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="friday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="friday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="friday-left">
-                        0
-                    </b>
+            Left:
+            <b id="friday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
 
-            <!-- SATURDAY -->
+    <!-- ================= SATURDAY ================= -->
 
-            <div class="day-card">
+    <div class="day-card">
 
-                <h3>Saturday</h3>
+        <h3>Saturday</h3>
 
-                <div
-                    class="progress-ring"
-                    id="saturday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="progress-ring"
+            id="saturday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="habit-list"
-                    id="saturday"
-                ></div>
+        <div
+            class="habit-list"
+            id="saturday"
+        ></div>
 
-                <hr>
+        <hr>
 
-                <h4>Tasks</h4>
+        <h4>Tasks</h4>
 
-                <div
-                    class="task-list"
-                    id="saturday-tasks"
-                ></div>
+        <div
+            class="task-list"
+            id="saturday-tasks"
+        ></div>
 
-                <div class="task-input">
+        <div class="task-input">
 
-                    <input
-                        type="text"
-                        id="saturday-task-input"
-                        placeholder="New task..."
-                    >
+            <input
+                type="text"
+                id="saturday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'saturday')"
+            >
 
-                    <button onclick="addTask('saturday')">
-                        +
-                    </button>
+            <button onclick="addTask('saturday')">
+                +
+            </button>
 
-                </div>
+        </div>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="saturday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="saturday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="saturday-left">
-                        0
-                    </b>
+            Left:
+            <b id="saturday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
 
-            <!-- SUNDAY -->
+    <!-- ================= SUNDAY ================= -->
 
-            <div class="day-card">
+    <div class="day-card">
 
-                <h3>Sunday</h3>
+        <h3>Sunday</h3>
 
-                <div
-                    class="progress-ring"
-                    id="sunday-progress"
-                >
-                    0%
-                </div>
+        <div
+            class="progress-ring"
+            id="sunday-progress"
+        >
+            0%
+        </div>
 
-                <div
-                    class="habit-list"
-                    id="sunday"
-                ></div>
+        <div
+            class="habit-list"
+            id="sunday"
+        ></div>
 
-                <hr>
+        <hr>
 
-                <h4>Tasks</h4>
+        <h4>Tasks</h4>
 
-                <div
-                    class="task-list"
-                    id="sunday-tasks"
-                ></div>
+        <div
+            class="task-list"
+            id="sunday-tasks"
+        ></div>
 
-                <div class="task-input">
+        <div class="task-input">
 
-                    <input
-                        type="text"
-                        id="sunday-task-input"
-                        placeholder="New task..."
-                    >
+            <input
+                type="text"
+                id="sunday-task-input"
+                placeholder="New task..."
+                onkeydown="handleTaskEnter(event, 'sunday')"
+            >
 
-                    <button onclick="addTask('sunday')">
-                        +
-                    </button>
+            <button onclick="addTask('sunday')">
+                +
+            </button>
 
-                </div>
+        </div>
 
-                <div class="day-stats">
+        <div class="day-stats">
 
-                    Completed:
-                    <b id="sunday-completed">
-                        0
-                    </b>
+            Completed:
+            <b id="sunday-completed">
+                0
+            </b>
 
-                    <br>
+            <br>
 
-                    Left:
-                    <b id="sunday-left">
-                        0
-                    </b>
+            Left:
+            <b id="sunday-left">
+                0
+            </b>
 
-                </div>
+        </div>
 
-            </div>
+    </div>
 
-
-        </section>
-
-
+</section>
         <!-- ================= HABIT MANAGER ================= -->
 
         <section class="habit-manager">
@@ -826,9 +839,9 @@
                     </button>
 
 
-                    <button id="notifyBtn">
-                        🔔 Enable Notifications
-                    </button>
+                   <button id="notifyBtn" onclick="enableNotifications()">
+    🔔 Enable Notifications
+</button>
 
 
                     <input
@@ -873,11 +886,10 @@
 <script src="js/habits.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/achievements.js"></script>
-
+<script src="js/progress.js"></script>
+<script src="js/notifications.js"></script>
 <script src="js/app.js"></script>
 <script src="js/sidebar.js"></script>
+
 </body>
-
-</html>
-
 </html>

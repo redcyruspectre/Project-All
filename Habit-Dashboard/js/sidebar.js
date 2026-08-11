@@ -9,33 +9,33 @@ document.addEventListener("DOMContentLoaded", () => {
             ".sidebar li[data-section]"
         );
 
-    const sections = {
+   const sections = {
 
-        dashboard: [
-            ".top-cards",
-            ".analytics",
-            ".weekly-chart",
-            ".goals-section"
-        ],
+   dashboard: [
+    ".top-cards",
+    ".analytics",
+    ".weekly-chart",
+    ".goals-section",
+    ".week"
+],
 
-        weekly: [
-            ".week"
-        ],
+    weekly: [
+        ".week"
+    ],
 
-        habits: [
-            ".habit-manager"
-        ],
+    habits: [
+        ".habit-manager"
+    ],
 
-        streak: [
-            ".calendar-section"
-        ],
+    streak: [
+        "#calendar"
+    ],
 
-        achievements: [
-            ".achievements-section"
-        ]
+    achievements: [
+        ".achievements"
+    ]
 
-    };
-
+};
 
     // ==========================================
     // Hide Dashboard Sections

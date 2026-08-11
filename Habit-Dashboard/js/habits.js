@@ -1,6 +1,7 @@
 // ==========================================
-// Habit Management
+// HABIT MANAGEMENT
 // ==========================================
+
 
 // ==========================================
 // DELETE HABIT
@@ -8,7 +9,9 @@
 
 function deleteHabit(index) {
 
-    if (!confirm("Delete this habit?")) return;
+    if (!confirm("Delete this habit?")) {
+        return;
+    }
 
     habits.splice(index, 1);
 
@@ -17,6 +20,12 @@ function deleteHabit(index) {
     renderHabitManager();
     renderDays();
 
+    updateDashboardStats();
+    updateDayStreak();
+
+    if (typeof updateWeeklyChart === "function") {
+        updateWeeklyChart();
+    }
 }
 
 
@@ -33,18 +42,17 @@ function editHabit(index) {
         oldHabit
     );
 
-    if (newHabit === null) return;
+    if (newHabit === null) {
+        return;
+    }
 
     const value = newHabit.trim();
 
     if (value === "") {
 
-        alert(
-            "Habit name cannot be empty."
-        );
+        alert("Habit name cannot be empty.");
 
         return;
-
     }
 
     if (
@@ -52,12 +60,9 @@ function editHabit(index) {
         value !== oldHabit
     ) {
 
-        alert(
-            "Habit already exists."
-        );
+        alert("Habit already exists.");
 
         return;
-
     }
 
     habits[index] = value;
@@ -68,27 +73,47 @@ function editHabit(index) {
     // Update existing weekly data
     days.forEach(day => {
 
-        let checked =
-            getDayData(day);
+        let checked = getDayData(day);
 
-        checked =
-            checked.map(habit =>
+        checked = checked.map(habit =>
+            habit === oldHabit
+                ? value
+                : habit
+        );
+
+        saveDayData(day, checked);
+
+    });
+
+
+    // Update XP reward records
+    days.forEach(day => {
+
+        if (!xpRewards[day]) {
+            return;
+        }
+
+        xpRewards[day] =
+            xpRewards[day].map(habit =>
                 habit === oldHabit
                     ? value
                     : habit
             );
 
-        saveDayData(
-            day,
-            checked
-        );
-
     });
+
+    saveXPRewards();
 
 
     renderHabitManager();
     renderDays();
 
+    updateDashboardStats();
+    updateDayStreak();
+
+    if (typeof updateWeeklyChart === "function") {
+        updateWeeklyChart();
+    }
 }
 
 
@@ -103,7 +128,9 @@ function renderHabitManager() {
             "habitManagerList"
         );
 
-    if (!manager) return;
+    if (!manager) {
+        return;
+    }
 
     manager.innerHTML = "";
 
@@ -141,7 +168,6 @@ function renderHabitManager() {
 
         }
     );
-
 }
 
 
@@ -156,7 +182,10 @@ function renderDays() {
         const container =
             document.getElementById(day);
 
-        if (!container) return;
+        if (!container) {
+            return;
+        }
+
 
         container.innerHTML = "";
 
@@ -165,7 +194,15 @@ function renderDays() {
             getDayData(day);
 
 
+        // ==================================
+        // HABITS
+        // ==================================
+
         habits.forEach(habit => {
+
+            const isChecked =
+                checkedHabits.includes(habit);
+
 
             container.innerHTML += `
 
@@ -174,11 +211,7 @@ function renderDays() {
                     <input
                         type="checkbox"
 
-                        ${
-                            checkedHabits.includes(habit)
-                                ? "checked"
-                                : ""
-                        }
+                        ${isChecked ? "checked" : ""}
 
                         onchange="
                             toggleHabit(
@@ -197,12 +230,17 @@ function renderDays() {
         });
 
 
-        // IMPORTANT:
-        // updateDayProgress() was removed
-        // because that function does not exist.
+        // ==================================
+        // DAILY PROGRESS
+        // ==================================
+
+        updateDayProgress(day);
 
 
-        // Keep task rendering if available
+        // ==================================
+        // TASKS
+        // ==================================
+
         if (
             typeof renderTasks ===
             "function"
@@ -216,9 +254,7 @@ function renderDays() {
 
 
     updateDashboardStats();
-
     updateDayStreak();
-
 }
 
 
@@ -228,39 +264,33 @@ function renderDays() {
 
 function toggleHabit(day, habit) {
 
-    let checkedHabits =
+    let data =
         getDayData(day);
 
 
-    const wasChecked =
-        checkedHabits.includes(habit);
+    const index =
+        data.indexOf(habit);
 
 
-    // ==========================================
-    // UNCHECK
-    // ==========================================
+    // ======================================
+    // CHECK HABIT
+    // ======================================
 
-    if (wasChecked) {
+    if (index === -1) {
 
-        checkedHabits =
-            checkedHabits.filter(
-                item => item !== habit
-            );
+        // Add habit to the day
+        data.push(habit);
 
-    }
-
-
-    // ==========================================
-    // CHECK
-    // ==========================================
-
-    else {
-
-        checkedHabits.push(habit);
+        saveDayData(
+            day,
+            data
+        );
 
 
-        // Give XP only once
-        // for this habit on this day
+        // ==================================
+        // GIVE XP
+        // ONLY ONCE FOR THIS DAY + HABIT
+        // ==================================
 
         if (
             typeof rewardHabit ===
@@ -278,19 +308,66 @@ function toggleHabit(day, habit) {
     }
 
 
-    // ==========================================
-    // SAVE WEEKLY DATA
-    // ==========================================
+    // ======================================
+    // UNCHECK HABIT
+    // ======================================
 
-    saveDayData(
-        day,
-        checkedHabits
-    );
+    else {
+
+        // Remove habit from the day
+        data.splice(
+            index,
+            1
+        );
+
+        saveDayData(
+            day,
+            data
+        );
 
 
-    // ==========================================
-    // SAVE ACTUAL DATE HISTORY
-    // ==========================================
+        // ==================================
+        // REMOVE THE XP
+        // ==================================
+
+        if (
+            xpRewards[day] &&
+            xpRewards[day].includes(habit)
+        ) {
+
+            /*
+             * IMPORTANT:
+             *
+             * We remove the XP,
+             * BUT we DO NOT remove
+             * the reward record.
+             *
+             * This prevents:
+             *
+             * CHECK
+             * +10 XP
+             *
+             * UNCHECK
+             * -10 XP
+             *
+             * CHECK AGAIN
+             * NO extra XP
+             *
+             * So the user cannot
+             * farm XP by clicking
+             * the same habit repeatedly.
+             */
+
+            addXP(-10);
+
+        }
+
+    }
+
+
+    // ======================================
+    // SAVE TODAY'S REAL DATE DATA
+    // ======================================
 
     const today =
         new Date()
@@ -303,51 +380,57 @@ function toggleHabit(day, habit) {
             .toLowerCase();
 
 
-    if (day === today) {
+    if (
+        day === today &&
+        typeof saveDateData ===
+        "function"
+    ) {
 
         saveDateData(
             getTodayKey(),
-            checkedHabits
+            data
         );
 
     }
 
 
-    // ==========================================
-    // GOALS & ACHIEVEMENTS
-    // ==========================================
+    // ======================================
+    // GOALS
+    // ======================================
 
-    if (!wasChecked) {
+    if (
+        index === -1 &&
+        typeof updateGoalsFromHabit ===
+        "function"
+    ) {
 
-        if (
-            typeof updateGoalsFromHabit ===
-            "function"
-        ) {
-
-            updateGoalsFromHabit(
-                habit
-            );
-
-        }
-
-
-        if (
-            typeof unlockAchievement ===
-            "function"
-        ) {
-
-            unlockAchievement(
-                "firstHabit"
-            );
-
-        }
+        updateGoalsFromHabit(
+            habit
+        );
 
     }
 
 
-    // ==========================================
-    // UPDATE UI
-    // ==========================================
+    // ======================================
+    // ACHIEVEMENT
+    // ======================================
+
+    if (
+        index === -1 &&
+        typeof unlockAchievement ===
+        "function"
+    ) {
+
+        unlockAchievement(
+            "firstHabit"
+        );
+
+    }
+
+
+    // ======================================
+    // REFRESH EVERYTHING
+    // ======================================
 
     renderDays();
 
@@ -362,7 +445,6 @@ function toggleHabit(day, habit) {
 
     }
 
-
     if (
         typeof refreshCalendar ===
         "function"
@@ -372,8 +454,117 @@ function toggleHabit(day, habit) {
 
     }
 
-
     updateDayStreak();
+
+    if (
+        typeof updateXPUI ===
+        "function"
+    ) {
+
+        updateXPUI();
+
+    }
+
+}
+
+
+// ==========================================
+// UPDATE DAILY PROGRESS
+// ==========================================
+
+function updateDayProgress(day) {
+
+    const progress =
+        document.getElementById(
+            day + "-progress"
+        );
+
+
+    const completed =
+        document.getElementById(
+            day + "-completed"
+        );
+
+
+    const left =
+        document.getElementById(
+            day + "-left"
+        );
+
+
+    if (!progress) {
+        return;
+    }
+
+
+    const checkedHabits =
+        getDayData(day);
+
+
+    const totalHabits =
+        habits.length;
+
+
+    const completedCount =
+        checkedHabits.length;
+
+
+    const percent =
+        totalHabits === 0
+            ? 0
+            : Math.round(
+                completedCount /
+                totalHabits *
+                100
+            );
+
+
+    // ======================================
+    // PERCENTAGE
+    // ======================================
+
+    progress.textContent =
+        percent + "%";
+
+
+    // ======================================
+    // PROGRESS RING
+    // ======================================
+
+    progress.style.background = `
+        conic-gradient(
+            #4f46e5 ${percent}%,
+            #e5e7eb ${percent}%
+        )
+    `;
+
+
+    // ======================================
+    // COMPLETED
+    // ======================================
+
+    if (completed) {
+
+        completed.textContent =
+            completedCount;
+
+    }
+
+
+    // ======================================
+    // LEFT
+    // ======================================
+
+    if (left) {
+
+        left.textContent =
+            Math.max(
+                totalHabits -
+                completedCount,
+                0
+            );
+
+    }
 
 }
 
@@ -441,9 +632,9 @@ function updateDashboardStats() {
     });
 
 
-    // ==========================================
+    // ======================================
     // OVERALL PROGRESS
-    // ==========================================
+    // ======================================
 
     const overall =
         document.getElementById(
@@ -479,9 +670,9 @@ function updateDashboardStats() {
     }
 
 
-    // ==========================================
+    // ======================================
     // BEST DAY
-    // ==========================================
+    // ======================================
 
     const best =
         document.getElementById(
@@ -511,7 +702,9 @@ function updateDayStreak() {
         );
 
 
-    if (!streakElement) return;
+    if (!streakElement) {
+        return;
+    }
 
 
     const today =
@@ -519,8 +712,7 @@ function updateDayStreak() {
             .toLocaleDateString(
                 "en-US",
                 {
-                    weekday:
-                        "long"
+                    weekday: "long"
                 }
             )
             .toLowerCase();
